@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BENAJA - Musique & Vibes</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif}
+body{background:#0a0a0a;color:white;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;background:#111;position:sticky;top:0;z-index:10}
+.logo{font-size:28px;font-weight:900;letter-spacing:3px;color:#ff2d55}
+.logo span{color:#ffcc00}
+.btn{background:#ff2d55;color:white;border:none;padding:10px 18px;border-radius:30px;font-weight:bold;cursor:pointer}
+.hero{text-align:center;padding:50px 20px;background:linear-gradient(135deg,#ff2d55,#ff9500,#ffcc00);border-radius:0 0 30px 30px}
+.hero h1{font-size:42px;line-height:1.1}
+.hero p{margin:15px 0 20px;opacity:.9}
+.hero button{background:white;color:black;border:none;padding:14px 28px;border-radius:30px;font-weight:900;font-size:16px;cursor:pointer}
+.section{padding:25px 20px}
+.section h2{font-size:22px;margin-bottom:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#1c1c1e;padding:18px;border-radius:20px;text-align:center}
+.card .emoji{font-size:38px}
+.card h3{margin:10px 0 5px;font-size:16px}
+.card p{font-size:13px;color:#aaa}
+.card button{margin-top:10px;background:#222;color:white;border:1px solid #333;padding:8px 14px;border-radius:20px;cursor:pointer;width:100%}
+.track{display:flex;align-items:center;gap:12px;background:#1c1c1e;padding:12px;border-radius:15px;margin-bottom:10px}
+.track img{width:50px;height:50px;border-radius:10px;object-fit:cover}
+.track b{font-size:15px}
+.track small{color:#aaa}
+.play{margin-left:auto;background:#ff2d55;border:none;color:white;width:42px;height:42px;border-radius:50%;font-size:18px;cursor:pointer}
+.player{position:fixed;bottom:0;left:0;right:0;background:#111;padding:12px 16px;display:flex;align-items:center;gap:12px;border-top:1px solid #333}
+.player img{width:45px;height:45px;border-radius:8px}
+.player .info{flex:1}
+.player .info b{font-size:14px}
+.player .info p{font-size:12px;color:#aaa}
+#playBtn{background:#ff2d55;border:none;color:white;width:48px;height:48px;border-radius:50%;font-size:20px;cursor:pointer}
+footer{padding:20px;text-align:center;color:#666;padding-bottom:100px;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">BENAJA<span>.</span></div>
+<button class="btn" onclick="alert('Bienvenue sur BENAJA !')">S'inscrire</button>
+</header>
+
+<div class="hero">
+<h1>ÉCOUTE.<br>VIBRE.<br>PARTAGE.</h1>
+<p>La nouvelle application de BENAJA. Ta musique, ton monde, ton style.</p>
+<button onclick="jouer('BENAJA - Intro', 'BENAJA')">▶ ÉCOUTER MAINTENANT</button>
+</div>
+
+<div class="section">
+<h2>🔥 Tendances</h2>
+<div class="grid">
+<div class="card"><div class="emoji">🎵</div><h3>Afro Beat</h3><p>Les sons qui bougent</p><button onclick="jouer('Afro Beat Mix','BENAJA')">Écouter</button></div>
+<div class="card"><div class="emoji">🎤</div><h3>Rap / Drill</h3><p>Flow et punchlines</p><button onclick="jouer('Drill Session','BENAJA')">Écouter</button></div>
+<div class="card"><div class="emoji">❤️</div><h3>Love Songs</h3><p>Pour le coeur</p><button onclick="jouer('Love Vibes','BENAJA')">Écouter</button></div>
+<div class="card"><div class="emoji">🙏</div><h3>Gospel</h3><p>Paix et force</p><button onclick="jouer('Gospel Power','BENAJA')">Écouter</button></div>
+</div>
+</div>
+
+<div class="section">
+<h2>🎧 Mes Titres</h2>
+<div id="liste"></div>
+</div>
+
+<div class="section">
+<h2>⭐ Pourquoi BENAJA ?</h2>
+<p style="color:#aaa;line-height:1.6">✅ 100% Gratuit<br>✅ Sans pub au début<br>✅ Musique de Lubumbashi & du monde<br>✅ Partage facile sur WhatsApp & TikTok</p>
+</div>
+
+<div class="player">
+<img id="cover" src="https://picsum.photos/100/100?random=1" alt="cover">
+<div class="info"><b id="titre">Choisis un titre</b><p id="artiste">BENAJA</p></div>
+<button id="playBtn" onclick="togglePlay()">▶</button>
+</div>
+
+<footer>BENAJA © 2026 - Créé avec passion à Lubumbashi 🇨🇩</footer>
+
+<script>
+const titres = [
+{titre:"BENAJA - Intro",artiste:"BENAJA",img:"https://picsum.photos/100/100?random=1"},
+{titre:"Nuit à Lubumbashi",artiste:"BENAJA",img:"https://picsum.photos/100/100?random=2"},
+{titre:"On Avance",artiste:"BENAJA",img:"https://picsum.photos/100/100?random=3"},
+{titre:"Mon Histoire",artiste:"BENAJA",img:"https://picsum.photos/100/100?random=4"}
+];
+const liste = document.getElementById('liste');
+titres.forEach((t)=>{
+  const div = document.createElement('div');
+  div.className = 'track';
+  div.innerHTML = '<img src="'+t.img+'"><div><b>'+t.titre+'</b><br><small>'+t.artiste+'</small></div><button class="play">▶</button>';
+  div.querySelector('.play').onclick = ()=>jouer(t.titre,t.artiste);
+  liste.appendChild(div);
+});
+let enLecture = false;
+function jouer(titre,artiste){
+  document.getElementById('titre').textContent = titre;
+  document.getElementById('artiste').textContent = artiste;
+  document.getElementById('playBtn').textContent = '⏸';
+  enLecture = true;
+}
+function togglePlay(){
+  enLecture = !enLecture;
+  document.getElementById('playBtn').textContent = enLecture ? '⏸' : '▶';
+  if(!enLecture){ alert('Pause - BENAJA'); }
+}
+</script>
+</body>
+</html>
